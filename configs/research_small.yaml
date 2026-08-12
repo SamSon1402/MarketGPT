@@ -1,0 +1,47 @@
+seed: 17
+
+data:
+  context_length: 512
+  horizons: [1, 4, 16, 64]
+  embargo_steps: 64
+  train_fraction: 0.82
+  feature_names: [return_1, realized_vol, signed_volume, spread_bps]
+
+tokenizer:
+  bins_per_feature: 128
+  clip_quantile: 0.002
+
+model:
+  d_model: 384
+  n_layers: 8
+  n_heads: 8
+  n_kv_heads: 2
+  n_experts: 4
+  experts_per_token: 2
+  d_ff: 1024
+  dropout: 0.05
+  max_seq_len: 2048
+  n_assets: 512
+  n_venues: 16
+
+loss:
+  token_weight: 1.0
+  return_weight: 0.35
+  vol_weight: 0.15
+  ic_weight: 0.20
+  moe_balance_weight: 0.01
+
+train:
+  batch_size: 8
+  grad_accum_steps: 4
+  epochs: 4
+  lr: 0.0003
+  min_lr: 0.00003
+  weight_decay: 0.1
+  warmup_steps: 200
+  max_grad_norm: 1.0
+  bf16: true
+  compile: false
+  fsdp: false
+  num_workers: 2
+  log_every: 20
